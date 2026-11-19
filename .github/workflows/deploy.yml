@@ -59,6 +59,8 @@ jobs:
       - name: Build with Next.js
         env:
           NEXT_PUBLIC_IMPULSE_CONTACT_API: ${{ vars.NEXT_PUBLIC_IMPULSE_CONTACT_API }}
+          # Where the contact form reports a refused send (Sonde). Empty: no report.
+          NEXT_PUBLIC_SONDE_ERRORS_URL: ${{ vars.NEXT_PUBLIC_SONDE_ERRORS_URL }}
         run: pnpm build
 
       # Compress/resize images in the built output before deploy. Catches

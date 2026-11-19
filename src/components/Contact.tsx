@@ -3,6 +3,7 @@
 import { useState, useEffect, useRef, FormEvent } from 'react';
 import type { ContactContent, PartnerItem } from '@/lib/sections';
 import MemberStrip from './MemberStrip';
+import { reportContactFailure } from '@/lib/report-failure';
 
 const CONTACT_API = process.env.NEXT_PUBLIC_IMPULSE_CONTACT_API || '';
 const COOLDOWN_KEY = 'impulse_contact_cooldown';
@@ -88,6 +89,7 @@ export default function Contact({
       });
       const nextState = getResponseState(response);
       setFormState(nextState);
+      if (nextState === 'error') void reportContactFailure(`HTTP ${response.status}`);
       if (nextState === 'success') {
         localStorage.setItem(COOLDOWN_KEY, String(Date.now()));
         setCooldown(true);
@@ -97,6 +99,7 @@ export default function Contact({
     } catch (error) {
       console.error('Contact form submission failed:', error);
       setFormState('network_error');
+      void reportContactFailure('réseau');
     }
   };
 
