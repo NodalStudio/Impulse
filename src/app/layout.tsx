@@ -327,6 +327,17 @@ export default function RootLayout({
           `}
         </Script>
 
+        {/* Umami audience measurement: Nodal's self-hosted instance, cookieless.
+            data-domains keeps local and preview runs out of the counts (www
+            redirects to the apex on GitHub Pages, so the apex is enough). The
+            CMS at /admin is a separate static page and does not load this layout. */}
+        <script
+          defer
+          src="https://umami.31.97.158.171.sslip.io/script.js"
+          data-website-id="0fab18cb-cb23-4c4c-9414-c229b8683030"
+          data-domains="communaute-impulse.com"
+        />
+
         <script
           type="application/ld+json"
           /* eslint-disable-next-line react/no-danger -- Static JSON-LD is safe */
